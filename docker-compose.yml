@@ -1,0 +1,15 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    container_name: trading-oracle
+    stop_grace_period: 90s
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?chạy "python run.py up" để tạo file .env}
+      APP_USER: trading
+      APP_USER_PASSWORD: ${TRADING_PASSWORD:?chạy "python run.py up" để tạo file .env}
+    ports:
+      - "127.0.0.1:15210:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+volumes:
+  oracle-data:
